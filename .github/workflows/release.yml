@@ -53,29 +53,32 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         run: gradle assembleRelease --no-daemon
 
-      - name: Sign APK (tag runs)
+      # No signing secrets: a fresh throwaway key is generated in the runner
+      # for each release and discarded. Every release therefore has a
+      # different signature, so updating requires uninstalling the old
+      # version first.
+      - name: Sign APK (tag runs, CI-generated key)
         if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          ALIAS: ${{ secrets.ALIAS }}
-          KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           UNSIGNED_APK=$(find app/build/outputs/apk/release -name '*-unsigned.apk' | head -n 1)
           if [ -z "$UNSIGNED_APK" ]; then
             UNSIGNED_APK=$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)
           fi
           test -n "$UNSIGNED_APK" || { echo "::error::No APK produced by assembleRelease"; exit 1; }
-          test -n "$SIGNING_KEY" || { echo "::error::SIGNING_KEY secret is not set"; exit 1; }
           echo "Signing: $UNSIGNED_APK"
-          echo "$SIGNING_KEY" | base64 -d > release.jks
+          keytool -genkeypair -v \
+            -keystore release.jks \
+            -alias volume-toggle \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass volume-toggle-ci -keypass volume-toggle-ci \
+            -dname "CN=Volume Toggle, O=Ibrahimdalxa, C=BD"
           BUILD_TOOLS=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign" -p -f 4 "$UNSIGNED_APK" aligned.apk
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" sign \
             --ks release.jks \
-            --ks-key-alias "$ALIAS" \
-            --ks-pass "pass:$KEY_STORE_PASSWORD" \
-            --key-pass "pass:$KEY_PASSWORD" \
+            --ks-key-alias volume-toggle \
+            --ks-pass "pass:volume-toggle-ci" \
+            --key-pass "pass:volume-toggle-ci" \
             --out "Volume-Toggle.apk" \
             aligned.apk
           "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose --print-certs "Volume-Toggle.apk"
