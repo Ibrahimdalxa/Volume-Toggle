@@ -8,7 +8,7 @@
 
 [![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![Min SDK](https://img.shields.io/badge/minSdk-24%20(Android%207.0+)-blue)](https://developer.android.com/tools/releases/platforms)
-[![Built with](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![Built with](https://img.shields.io/badge/UI-Material%203-757575?logo=materialdesign&logoColor=white)](https://m3.material.io)
 
 
 [Download APK](#-installation) · [Features](#-features) · [Build from Source](#-build-from-source) · [Contribute](#-contributing)
@@ -25,13 +25,13 @@
 
 **Volume Toggle** is a lightweight Android utility built for one thing: getting your phone silent (or loud again) as fast as physically possible. Instead of pressing the volume rocker a dozen times or diving into the notification shade, Volume Toggle gives you a single, satisfying switch that flips your device between sound and silence instantly.
 
-It's built entirely with modern Android tooling — Kotlin, Jetpack Compose, and Material 3 — so it feels right at home on any recent version of Android while staying fast and battery-friendly.
+It's built with Kotlin and Material 3, kept deliberately small — no accounts, no tracking, no background services — so it stays fast and battery-friendly.
 
 ## ✨ Features
 
 - **One-tap mute/unmute** — A single switch instantly toggles your device's ringer mode between normal and silent.
 - **Home screen widget** — Drop the toggle right on your home screen for access without even opening the app.
-- **Clean Material 3 interface** — Built with Jetpack Compose for a smooth, modern look that adapts to your system theme (including dynamic color / dark mode).
+- **Clean Material 3 interface** — A single switch that adapts to your system theme (including dark mode).
 - **Instant state sync** — The toggle always reflects your phone's real, current volume state — no stale UI.
 - **Lightweight & fast** — No bloat, no unnecessary background services eating your battery.
 
@@ -66,7 +66,7 @@ See [Build from Source](#-build-from-source) below.
 **Requirements:**
 - [Android Studio](https://developer.android.com/studio) (latest stable)
 - JDK 17+
-- Android SDK with `compileSdk 36` installed
+- Android SDK with `compileSdk 35` installed
 
 **Steps:**
 
@@ -75,37 +75,32 @@ See [Build from Source](#-build-from-source) below.
 git clone https://github.com/Ibrahimdalxa/Volume-Toggle.git
 cd Volume-Toggle
 
-# Open in Android Studio and let Gradle sync, or build from the CLI:
-./gradlew assembleDebug
-
+# Open the project in Android Studio and let Gradle sync, then
+# Build > Build App Bundle(s) / APK(s) > Build APK(s).
 # The output APK will be at:
 # app/build/outputs/apk/debug/app-debug.apk
+#
+# Or build on GitHub: Actions > Build & Release Signed APK > Run workflow,
+# then download the Volume-Toggle-debug artifact.
 ```
 
-To build a signed release APK, configure your own signing key in `app/build.gradle` and run:
-
-```bash
-./gradlew assembleRelease
-```
+Signed releases are built by GitHub Actions when a `v*` tag is pushed,
+using signing secrets stored in the repository settings.
 
 ## 🧱 Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Language | Kotlin |
-| UI | Jetpack Compose + Material 3 |
-| Architecture | MVVM |
-| Local storage | Jetpack DataStore (Preferences) |
-| Database | Room |
-| Dependency Injection | Dagger |
-| Async | Kotlin Coroutines |
+| UI | Material 3 (Views) |
+| Widget | AppWidgetProvider + RemoteViews |
+| Build | Gradle + GitHub Actions |
 
 ## 🔒 Permissions
 
 | Permission | Why it's needed |
 |---|---|
 | `ACCESS_NOTIFICATION_POLICY` | Required by Android to programmatically change the device's ringer/silent mode (Do Not Disturb access). |
-| `ACCESS_NETWORK_STATE` / `INTERNET` | Used by underlying Google Play services libraries bundled with the app. |
 
 Volume Toggle does **not** collect, transmit, or sell any personal data.
 

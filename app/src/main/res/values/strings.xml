@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Toggle</string>
+    <string name="switch_label">Sound</string>
+    <string name="status_sound_on">🔊 Sound is ON</string>
+    <string name="status_silent">🔇 Silent</string>
+    <string name="grant_permission">Grant Do Not Disturb access</string>
+    <string name="permission_note">Android requires Do Not Disturb policy access before an app can switch your phone to silent.</string>
+    <string name="permission_needed_toast">Grant Do Not Disturb access first, then try again.</string>
+    <string name="widget_label">Volume Toggle</string>
+    <string name="widget_description">Tap to mute or unmute your phone</string>
+    <string name="widget_sound_on">Sound ON · tap to mute</string>
+    <string name="widget_silent">Silent · tap to unmute</string>
+</resources>
